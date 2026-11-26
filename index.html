@@ -1,0 +1,746 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pflege am UKSH Lübeck</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f8fb;
+    color: #263746;
+    line-height: 1.7;
+}
+
+header {
+    background: #064b70;
+    color: white;
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header h2 {
+    font-size: 24px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #70d6e8;
+}
+
+.hero {
+    background: linear-gradient(
+        rgba(0, 48, 76, 0.75),
+        rgba(0, 48, 76, 0.75)
+    ), url('https://images.unsplash.com/photo-1551076805-e1869033e561');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 120px 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 20px;
+    max-width: 750px;
+    margin: auto;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 25px;
+    background: #20a6bd;
+    color: white;
+    padding: 13px 28px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+section {
+    padding: 65px 10%;
+}
+
+h2 {
+    color: #075477;
+    margin-bottom: 25px;
+    font-size: 30px;
+}
+
+h3 {
+    color: #087c9d;
+    margin-bottom: 12px;
+}
+
+.intro {
+    text-align: center;
+    max-width: 900px;
+    margin: auto;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+}
+
+.card p {
+    font-size: 15px;
+}
+
+.accordion-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.accordion-card summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 72px;
+    padding: 22px 25px;
+    color: #087c9d;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+}
+
+.accordion-card summary::-webkit-details-marker {
+    display: none;
+}
+
+.accordion-card summary::after {
+    content: "+";
+    margin-left: auto;
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #e6f2f7;
+    color: #087c9d;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.accordion-card[open] summary::after {
+    content: "−";
+}
+
+.accordion-card[open] summary {
+    border-bottom: 1px solid #e6f2f7;
+}
+
+.accordion-card .accordion-content {
+    padding: 18px 25px 25px;
+}
+
+.accordion-card .accordion-content p {
+    font-size: 15px;
+}
+
+.accordion-card[open]::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(6, 59, 88, 0.55);
+}
+
+.accordion-card[open] .accordion-content {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1001;
+    width: min(520px, calc(100vw - 40px));
+    min-height: 250px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    padding: 55px 45px 40px;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+    text-align: center;
+    display: grid;
+    place-content: center;
+}
+
+.accordion-card[open] .accordion-content p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.accordion-card .accordion-close {
+    position: absolute;
+    right: 14px;
+    top: 12px;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: #e6f2f7;
+    color: #087c9d;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.accordion-card .accordion-close:focus-visible {
+    outline: 3px solid #70d6e8;
+}
+
+.accordion-card .accordion-teaser {
+    padding: 0 25px 22px;
+    color: #5a6d7b;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.accordion-card[open] .accordion-teaser {
+    display: none;
+}
+
+.accordion-card summary:focus-visible {
+    outline: 3px solid #70d6e8;
+    outline-offset: -3px;
+}
+
+.light {
+    background: #e6f2f7;
+}
+
+.timeline {
+    max-width: 850px;
+    margin: auto;
+}
+
+.time {
+    background: white;
+    padding: 20px;
+    margin: 15px 0;
+    border-left: 5px solid #159bb8;
+    border-radius: 7px;
+}
+
+.time strong {
+    color: #087c9d;
+}
+
+footer {
+    background: #063b58;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+footer a {
+    color: #80dbea;
+}
+
+@media(max-width: 600px) {
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    header {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav {
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>UKSH | Pflege Lübeck</h2>
+
+    <nav>
+        <a href="#start">Start</a>
+        <a href="#pflege">Pflegealltag</a>
+        <a href="#tag">Tagesablauf</a>
+        <a href="#ausbildung">Ausbildung</a>
+        <a href="#kontakt">Kontakt</a>
+    </nav>
+</header>
+
+<div class="hero" id="start">
+    <h1>Pflege in der Plastischen Chirurgie</h1>
+
+    <p>
+        Einblick in den Pflegeberuf am Universitätsklinikum
+        Schleswig-Holstein, Campus Lübeck.
+        Lerne den Alltag, die Aufgaben und deine
+        Ausbildungsmöglichkeiten kennen.
+    </p>
+
+    <a href="#pflege" class="button">Jetzt entdecken</a>
+</div>
+
+<section class="intro">
+    <h2>Willkommen in der Plastischen Chirurgie!</h2>
+
+    <p>
+        Die Plastische Chirurgie am UKSH Lübeck beschäftigt sich
+        nicht nur mit ästhetischen Eingriffen. Zu ihren Aufgaben
+        gehören auch die Wiederherstellung von Körperfunktionen,
+        die Handchirurgie, die Behandlung von Verbrennungen und
+        die Versorgung von Verletzungen.
+    </p>
+
+    <p>
+        Dabei spielt die Pflege eine besonders wichtige Rolle.
+        Pflegefachkräfte begleiten Patientinnen und Patienten
+        vor und nach Operationen, unterstützen ihre Genesung
+        und stehen ihnen in schwierigen Situationen zur Seite.
+    </p>
+</section>
+
+<section class="light" id="pflege">
+    <h2>Was macht die Pflege im Alltag?</h2>
+
+    <p>
+        Die Arbeit in der Plastischen Chirurgie ist vielseitig.
+        Kein Tag ist genau wie der andere. Neben medizinischen
+        Aufgaben steht besonders der menschliche Kontakt im
+        Mittelpunkt.
+    </p>
+
+    <div class="cards">
+
+        <details class="card accordion-card">
+            <summary>🩺 Patientenversorgung</summary>
+            <p class="accordion-teaser">
+                Unterstützung bei Pflege, Mobilisation und Alltag.
+            </p>
+            <div class="accordion-content">
+            <p>
+                Die Pflegefachkräfte kümmern sich um die tägliche Versorgung der Patientinnen und Patienten.
+                Dazu gehört die Unterstützung bei der Körperpflege, beim Anziehen, bei der Nahrungsaufnahme
+                und bei alltäglichen Tätigkeiten. Besonders nach Operationen benötigen viele Patienten Hilfe,
+                da sie sich zunächst nur eingeschränkt bewegen können.
+            </p>
+            <button class="accordion-close" type="button" aria-label="Schließen">×</button>
+            </div>
+        </details>
+
+        <details class="card accordion-card">
+            <summary>🩹 Wundversorgung</summary>
+            <p class="accordion-teaser">
+                Beobachtung von Wunden und Kontrolle von Verbänden.
+            </p>
+            <div class="accordion-content">
+            <p>
+                Die Wundversorgung ist ein besonders wichtiger Bestandteil der Pflege in der Plastischen Chirurgie.
+                Da viele Patienten nach Operationen, Verletzungen oder Verbrennungen behandelt werden,
+                müssen ihre Wunden regelmäßig kontrolliert und versorgt werden.
+            </p>
+            <button class="accordion-close" type="button" aria-label="Schließen">×</button>
+            </div>
+        </details>
+
+        <details class="card accordion-card">
+            <summary>💊 Medikamentengabe</summary>
+            <p class="accordion-teaser">
+                Sichere Vorbereitung und Verabreichung nach ärztlicher Anordnung.
+            </p>
+            <div class="accordion-content">
+            <p>
+                Ein weiterer wichtiger Aufgabenbereich ist die Medikamentengabe.
+                Patienten benötigen häufig Medikamente, um Schmerzen zu lindern,
+                Entzündungen zu behandeln oder den Heilungsprozess zu unterstützen.
+            </p>
+            <button class="accordion-close" type="button" aria-label="Schließen">×</button>
+            </div>
+        </details>
+
+        <details class="card accordion-card">
+            <summary>❤️ Menschliche Betreuung</summary>
+            <p class="accordion-teaser">
+                Zuhören, Fragen beantworten und Sicherheit geben.
+            </p>
+            <div class="accordion-content">
+            <p>
+                Viele Patienten befinden sich nach schweren Verletzungen, Verbrennungen oder größeren Operationen
+                in einer belastenden Situation. Manche müssen sich erst an körperliche Veränderungen gewöhnen
+                oder haben Angst vor weiteren Behandlungen. Pflegefachkräfte nehmen sich Zeit für Gespräche,
+                hören den Patienten zu und versuchen, ihnen Sicherheit zu vermitteln.
+            </p>
+            <button class="accordion-close" type="button" aria-label="Schließen">×</button>
+            </div>
+        </details>
+
+        <details class="card accordion-card">
+            <summary>📋 Dokumentation</summary>
+            <p class="accordion-teaser">
+                Pflegehandlungen und wichtige Veränderungen festhalten.
+            </p>
+            <div class="accordion-content">
+            <p>
+                Die Pflegedokumentation gehört zu den täglichen Aufgaben einer Pflegefachkraft.
+                Alle wichtigen Beobachtungen, durchgeführten Pflegemaßnahmen und Veränderungen
+                des Gesundheitszustands müssen sorgfältig festgehalten werden.
+            </p>
+            <button class="accordion-close" type="button" aria-label="Schließen">×</button>
+            </div>
+        </details>
+
+        <details class="card accordion-card">
+            <summary>🤝 Teamarbeit</summary>
+            <p class="accordion-teaser">
+                Zusammenarbeit mit Ärztinnen, Ärzten und Therapeuten.
+            </p>
+            <div class="accordion-content">
+            <p>
+                Die Arbeit in der Plastischen Chirurgie funktioniert nur durch eine gute Zusammenarbeit
+                verschiedener Berufsgruppen.
+            </p>
+            <p>
+                Pflegefachkräfte arbeiten eng mit Ärzten, Chirurgen, Physiotherapeuten, Ergotherapeuten
+                und weiteren Mitarbeitenden zusammen.
+            </p>
+            <button class="accordion-close" type="button" aria-label="Schließen">×</button>
+            </div>
+        </details>
+
+    </div>
+</section>
+
+<section id="tag">
+    <h2>Ein typischer Tag in der Pflege</h2>
+
+    <p>
+        Wie könnte ein Frühdienst auf einer chirurgischen
+        Station aussehen? Hier ein beispielhafter Ablauf.
+        Die tatsächlichen Arbeitszeiten und Aufgaben können
+        je nach Station und Dienst variieren.
+    </p>
+
+    <div class="timeline">
+
+        <div class="time">
+            <strong>06:00 Uhr – Dienstbeginn und Übergabe</strong>
+            <p>
+                Der Frühdienst beginnt um 06:00 Uhr mit der Übergabe durch den Nachtdienst.
+                Dabei werden wichtige Informationen über den aktuellen Zustand der Patienten
+                weitergegeben. Das Pflegeteam bespricht, welche Patienten besondere
+                Aufmerksamkeit benötigen, ob es während der Nacht Veränderungen gab und
+                welche Untersuchungen oder Operationen für den Tag geplant sind. Die
+                Übergabe ist besonders wichtig, damit alle Pflegekräfte gut informiert sind
+                und die Versorgung der Patienten ohne Unterbrechung weitergeführt werden kann.
+            </p>
+        </div>
+
+        <div class="time">
+            <strong>07:00 Uhr – Morgenpflege und erste Kontrollen</strong>
+            <p>
+                Am Morgen beginnt die Versorgung der Patienten. Die Pflegefachkräfte
+                unterstützen sie bei der Körperpflege, beim Waschen, Anziehen und bei
+                anderen alltäglichen Tätigkeiten. Besonders Patienten, die gerade eine
+                Operation hinter sich haben oder körperlich eingeschränkt sind, benötigen
+                dabei Unterstützung. Zusätzlich werden wichtige Vitalzeichen wie Blutdruck,
+                Puls, Temperatur und Sauerstoffsättigung kontrolliert. Dabei achten die
+                Pflegekräfte auf mögliche Veränderungen des Gesundheitszustands und
+                dokumentieren ihre Beobachtungen.
+            </p>
+        </div>
+
+        <div class="time">
+            <strong>08:00 Uhr – Frühstück und Medikamentengabe</strong>
+            <p>
+                Um diese Zeit werden die Patienten beim Frühstück unterstützt. Pflegekräfte
+                achten darauf, ob die Patienten ausreichend essen und trinken und ob sie
+                aufgrund ihrer Operation besondere Ernährungsvorgaben beachten müssen.
+                Außerdem erfolgt die Medikamentengabe nach ärztlicher Anordnung. Viele
+                Patienten benötigen beispielsweise Schmerzmittel, damit sie nach einem
+                operativen Eingriff möglichst beschwerdearm in den Tag starten können.
+                Die Pflegekräfte achten auf die richtige Verabreichung und beobachten,
+                ob die Medikamente wirken oder Nebenwirkungen auftreten.
+            </p>
+        </div>
+
+        <div class="time">
+            <strong>09:00 Uhr – Ärztliche Visite und Wundkontrolle</strong>
+            <p>
+                Während der ärztlichen Visite wird der Gesundheitszustand der Patienten
+                gemeinsam mit den behandelnden Ärzten besprochen. Dabei werden Fragen
+                geklärt, weitere Behandlungsschritte geplant und der Heilungsverlauf
+                beurteilt. In der Plastischen Chirurgie spielt besonders die Wundkontrolle
+                eine große Rolle. Die Pflegekräfte beobachten Operationswunden, kontrollieren
+                Verbände und achten auf Rötungen, Schwellungen oder andere Auffälligkeiten.
+                Bei Bedarf werden Verbände nach entsprechender Anordnung gewechselt. Die
+                enge Zusammenarbeit zwischen Pflegepersonal und Ärzten ist dabei besonders wichtig.
+            </p>
+        </div>
+
+        <div class="time">
+            <strong>11:00 Uhr – Pflege, Mobilisation und Unterstützung</strong>
+            <p>
+                Im weiteren Verlauf des Vormittags steht die Mobilisation der Patienten im
+                Mittelpunkt. Nach einer Operation ist es wichtig, dass Patienten möglichst
+                früh und entsprechend ihrer körperlichen Möglichkeiten wieder in Bewegung
+                kommen. Die Pflegekräfte unterstützen sie beispielsweise beim Aufstehen,
+                beim Gehen oder beim Wechseln der Körperposition. Dabei achten sie darauf,
+                dass sich niemand überfordert und dass mögliche Schmerzen berücksichtigt
+                werden. Ziel ist es, die Beweglichkeit und Selbstständigkeit der Patienten
+                Schritt für Schritt wiederherzustellen und den Heilungsprozess zu unterstützen.
+            </p>
+        </div>
+
+        <div class="time">
+            <strong>12:00 Uhr – Mittagessen und weitere Patientenversorgung</strong>
+            <p>
+                Zur Mittagszeit werden die Patienten beim Essen und Trinken unterstützt.
+                Pflegekräfte achten darauf, ob die Patienten ausreichend Nahrung und
+                Flüssigkeit zu sich nehmen und ob sie dabei Hilfe benötigen. Neben der
+                Essensversorgung fallen weiterhin verschiedene pflegerische Aufgaben an.
+                Dazu gehören beispielsweise die Unterstützung bei der Körperpflege, die
+                Kontrolle des Wohlbefindens und die Beantwortung von Fragen. Auch die
+                Beobachtung des Gesundheitszustands bleibt ein wichtiger Bestandteil der Arbeit.
+            </p>
+        </div>
+
+        <div class="time">
+            <strong>13:00 Uhr – Dokumentation und weitere Pflegeplanung</strong>
+            <p>
+                Am frühen Nachmittag werden die durchgeführten Pflegemaßnahmen und wichtige
+                Beobachtungen sorgfältig dokumentiert. Dazu gehören beispielsweise die
+                Vitalwerte, die Wundentwicklung, die Medikamentengabe und der allgemeine
+                Zustand der Patienten. Die Dokumentation ist wichtig, damit alle Mitglieder
+                des Behandlungsteams über den aktuellen Stand informiert sind. Außerdem
+                werden weitere Pflegemaßnahmen geplant und notwendige Informationen für
+                den nächsten Dienst vorbereitet.
+            </p>
+        </div>
+
+        <div class="time">
+            <strong>14:00 Uhr – Dienstübergabe und Ende des Frühdienstes</strong>
+            <p>
+                Zum Ende des Frühdienstes findet die Übergabe an den Spätdienst statt.
+                Dabei werden alle wichtigen Informationen über die Patienten weitergegeben.
+                Die Pflegekräfte berichten beispielsweise über Veränderungen des
+                Gesundheitszustands, durchgeführte Behandlungen, besondere Beobachtungen
+                und noch ausstehende Aufgaben. Dadurch wird sichergestellt, dass die
+                Patienten auch im nächsten Dienst zuverlässig versorgt werden. Anschließend
+                endet der Frühdienst.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="light" id="ausbildung">
+    <h2>Welche Ausbildungen sind möglich?</h2>
+
+    <p>
+        Wer sich für die Pflege am UKSH interessiert,
+        hat verschiedene Möglichkeiten, in das
+        Gesundheitswesen einzusteigen.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Pflegefachfrau / Pflegefachmann</h3>
+            <p>
+                Die Ausbildung dauert drei Jahre und verbindet
+                theoretischen Unterricht mit praktischen
+                Einsätzen im Krankenhaus und weiteren
+                Pflegeeinrichtungen.
+            </p>
+            <p>
+                Hier lernst du, Menschen aller Altersgruppen
+                professionell zu versorgen.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Duales Studium Pflege (B.Sc.)</h3>
+            <p>
+                Das Studium verbindet wissenschaftliche
+                Grundlagen mit praktischer Pflege.
+                Es eignet sich für Menschen, die sich
+                zusätzlich akademisch weiterentwickeln möchten.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Operationstechnische Assistenz (OTA)</h3>
+            <p>
+                OTAs arbeiten im Operationsbereich.
+                Sie bereiten Operationen vor, stellen
+                Instrumente bereit und unterstützen
+                das OP-Team während der Eingriffe.
+            </p>
+        </div>
+
+    </div>
+
+    <h2 style="margin-top:50px;">Weiterbildungsmöglichkeiten</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Intensivpflege</h3>
+            <p>
+                Spezialisierung auf die Versorgung
+                schwer kranker Patienten auf Intensivstationen.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Praxisanleitung</h3>
+            <p>
+                Auszubildende begleiten, anleiten und
+                beim Lernen im Pflegealltag unterstützen.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Wundmanagement</h3>
+            <p>
+                Spezialisierung auf die professionelle
+                Versorgung und Beobachtung von Wunden.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2>Warum Pflege am UKSH?</h2>
+
+    <p>
+        Die Arbeit in der Plastischen Chirurgie ist
+        abwechslungsreich und verantwortungsvoll.
+        Man begleitet Menschen in schwierigen Lebenssituationen
+        und kann ihre Genesung aktiv unterstützen.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Abwechslung</h3>
+            <p>
+                Unterschiedliche Krankheitsbilder,
+                Operationen und Patienten machen
+                jeden Tag besonders.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Teamarbeit</h3>
+            <p>
+                Gemeinsam mit verschiedenen Berufsgruppen
+                arbeitet man für die Gesundheit der Patienten.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Zukunft</h3>
+            <p>
+                Die Pflege bietet viele Möglichkeiten
+                zur Weiterbildung und beruflichen Entwicklung.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="light" id="kontakt">
+    <h2>Interesse an einer Ausbildung?</h2>
+
+    <p>
+        Du möchtest selbst Teil des Pflegeteams werden?
+        Dann informiere dich über die Ausbildungsangebote
+        und Bewerbungsmöglichkeiten am UKSH Lübeck.
+    </p>
+
+    <a class="button"
+       href="https://www.uksh.de/akademie/"
+       target="_blank">
+       Zur UKSH Akademie
+    </a>
+
+    <a class="button"
+       href="https://www.uksh.de/plastische-chirurgie-luebeck/"
+       target="_blank">
+       Zur Plastischen Chirurgie
+    </a>
+</section>
+
+<footer>
+    <p>Pflege in der Plastischen Chirurgie – UKSH Lübeck</p>
+    <p>Eine Informationswebsite im Rahmen eines Schulprojekts.</p>
+    <p>Die Website ist kein offizieller Internetauftritt des UKSH.</p>
+</footer>
+
+<script>
+const accordionCards = document.querySelectorAll(".accordion-card");
+
+accordionCards.forEach((card) => {
+    card.addEventListener("toggle", () => {
+        if (!card.open) return;
+
+        accordionCards.forEach((otherCard) => {
+            if (otherCard !== card) {
+                otherCard.open = false;
+            }
+        });
+    });
+
+    card.querySelector(".accordion-close").addEventListener("click", () => {
+        card.open = false;
+    });
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        accordionCards.forEach((card) => {
+            card.open = false;
+        });
+    }
+});
+</script>
+
+</body>
+</html>
